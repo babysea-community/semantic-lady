@@ -4,13 +4,15 @@
   "description": "Schema unification SDK for generative media model APIs.",
   "keywords": [
     "babysea",
-    "semantic-lady",
-    "schema-unification",
-    "generative-media",
-    "model-schema",
-    "babychain",
-    "byok",
-    "typescript"
+    "open-source",
+    "ai-infrastructure",
+    "control-plane",
+    "execution-layer",
+    "inference-providers",
+    "developer-tools",
+    "creative-tools",
+    "generative-ai",
+    "generative-media"
   ],
   "license": "Apache-2.0",
   "author": {

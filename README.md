@@ -4,9 +4,9 @@
 
 # Semantic Lady
 
-Schema unification SDK for generative media model APIs.
+Schema unification SDK for generative media model APIs across inference providers.
 
-### One generation schema across image and video models.
+### A shared schema for generative AI models.
 
 <br />
 
