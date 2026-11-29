@@ -40,16 +40,16 @@ const forbiddenFieldNames = new Set([
 ]);
 
 test('publishes the resolved local schema catalog', () => {
-  assert.equal(listModelNames().length, 57);
-  assert.equal(SEMANTIC_LADY_MODELS.length, 57);
-  assert.equal(SEMANTIC_LADY_IMAGE_MODELS.length, 34);
-  assert.equal(SEMANTIC_LADY_VIDEO_MODELS.length, 23);
+  assert.equal(listModelNames().length, 71);
+  assert.equal(SEMANTIC_LADY_MODELS.length, 71);
+  assert.equal(SEMANTIC_LADY_IMAGE_MODELS.length, 44);
+  assert.equal(SEMANTIC_LADY_VIDEO_MODELS.length, 27);
 
-  const qwen = getModel('qwen/image');
+  const qwen = getModel('qwen/image-3-pro');
 
-  assert.equal(qwen.uiName, 'Image');
+  assert.equal(qwen.uiName, 'Image 3 Pro');
   assert.equal(qwen.kind, 'image');
-  assert.equal(qwen.providerModel, 'qwen-image');
+  assert.equal(qwen.providerModel, 'qwen-image-3.0-pro');
   assert.ok(qwen.schema.every((field) => field.name.startsWith('generation_')));
 });
 
@@ -81,31 +81,16 @@ test('publishes doc-backed model-specific schemas', () => {
     !fieldNames('runway/gen-4-turbo').includes('generation_input_video_file'),
   );
   assert.ok(!fieldNames('runway/aleph-2').includes('generation_duration'));
-  assert.deepEqual(field('google/veo-3.1-fast', 'generation_duration')?.enum, [
-    4,
-    6,
-    8,
-  ]);
-  assert.ok(!fieldNames('google/veo-3.1').includes('generation_audio'));
-  for (const modelName of [
-    'google/veo-3.1',
-    'google/veo-3.1-fast',
-    'google/veo-3.1-lite',
-  ]) {
-    assert.ok(!fieldNames(modelName).includes('generation_negative_prompt'));
-  }
-  assert.equal(field('google/veo-3.1-fast', 'generation_seed')?.min, 0);
-  assert.ok(fieldNames('bfl/flux-1.1-pro').includes('generation_seed'));
+  assert.deepEqual(field('google/omni-flash', 'generation_duration')?.max, 15);
+  assert.ok(!fieldNames('google/omni-flash').includes('generation_negative_prompt'));
+  assert.ok(fieldNames('bfl/flux-2-pro').includes('generation_seed'));
   assert.ok(fieldNames('bfl/flux-2-flex').includes('generation_seed'));
-  assert.equal(field('bfl/flux-1.1-pro', 'generation_seed')?.default, undefined);
+  assert.equal(field('bfl/flux-2-pro', 'generation_seed')?.default, undefined);
   assert.equal(field('bfl/flux-2-flex', 'generation_seed')?.default, undefined);
 });
 
 test('publishes workflow roles from primary media inputs', () => {
   assert.deepEqual(getModel('runway/aleph-2').workflows, ['video-to-video']);
-  assert.deepEqual(getModel('runway/gen-4-aleph').workflows, [
-    'video-to-video',
-  ]);
   assert.deepEqual(getModel('happyhorse/1.0-video-edit').workflows, [
     'video-to-video',
   ]);
@@ -115,7 +100,6 @@ test('publishes workflow roles from primary media inputs', () => {
   assert.deepEqual(getModel('happyhorse/1.0-r2v').workflows, ['image-to-video']);
   assert.deepEqual(getModel('wan/2.7-r2v').workflows, ['image-to-video']);
   assert.deepEqual(getModel('wan/2.7-t2v').workflows, ['text-to-video']);
-  assert.deepEqual(getModel('runway/act-two').workflows, ['character']);
   assert.deepEqual(getModel('wan/2.2-animate-mix').workflows, ['animation']);
   assert.deepEqual(getModel('wan/2.2-animate-move').workflows, ['animation']);
 });
@@ -166,17 +150,17 @@ test('publishes provider model ids without private aliases', () => {
     );
   }
 
-  assert.equal(providerModelIds.size, 57);
+  assert.equal(providerModelIds.size, 71);
   assert.equal(
-    getModelSchema('google/veo-3.1-fast').model.providerModel,
-    'veo-3.1-fast-generate-preview',
+    getModelSchema('google/omni-flash').model.providerModel,
+    'gemini-omni-1.2-flash',
   );
 });
 
 test('resolves schema views locally', () => {
-  const full = getModelSchema('runway/act-two');
-  const core = getModelSchema('runway/act-two', 'core');
-  const advanced = resolveModelSchema('runway/act-two', 'advanced');
+  const full = getModelSchema('runway/gen-4.5');
+  const core = getModelSchema('runway/gen-4.5', 'core');
+  const advanced = resolveModelSchema('runway/gen-4.5', 'advanced');
 
   assert.equal(full.view, 'full');
   assert.ok(full.fields.length > core.fields.length);
@@ -184,7 +168,7 @@ test('resolves schema views locally', () => {
   assert.ok(advanced.every((field) => field.tier === 'advanced'));
   assert.ok(
     full.fields.some(
-      (field) => field.name === 'generation_input_video_file',
+      (field) => field.name === 'generation_prores_profile',
     ),
   );
 });

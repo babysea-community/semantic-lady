@@ -1,7 +1,7 @@
 {
   "name": "semantic-lady",
-  "version": "0.6.1",
-  "description": "Schema unification SDK for generative media model APIs.",
+  "version": "0.7.0",
+  "description": "Schema unification SDK for generative media model APIs across inference providers.",
   "keywords": [
     "babysea",
     "open-source",
