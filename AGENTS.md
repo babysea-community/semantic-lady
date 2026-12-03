@@ -13,13 +13,13 @@ This file mirrors the README so deploys, IDEs, and tooling that read `AGENTS.md`
 
 ## Layout
 
-| Path | Purpose |
-| --- | --- |
-| `src/catalog.generated.ts` | Generated public model/schema catalog |
-| `src/index.ts` | Public resolver helpers and exports |
-| `src/types.ts` | Public SDK types |
-| `test/` | Node test runner checks for catalog count, ordering, schema views, and public-boundary sanitization |
-| `.github/` | Issue templates and package/security workflows for the standalone repo |
+| Path                       | Purpose                                                                                             |
+| -------------------------- | --------------------------------------------------------------------------------------------------- |
+| `src/catalog.generated.ts` | Generated public model/schema catalog                                                               |
+| `src/index.ts`             | Public resolver helpers and exports                                                                 |
+| `src/types.ts`             | Public SDK types                                                                                    |
+| `test/`                    | Node test runner checks for catalog count, ordering, schema views, and public-boundary sanitization |
+| `.github/`                 | Issue templates and package/security workflows for the standalone repo                              |
 
 ## Conventions
 

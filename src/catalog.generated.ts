@@ -4,7 +4,7 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
   {
     apiName: 'qwen/image-2.1-pro',
     providerModel: 'qwen-image-2.1-pro',
-    uiName: 'Image 2.1 Pro',
+    uiName: 'Qwen Image 2.1 Pro',
     provider: 'alibaba-cloud',
     kind: 'image',
     workflows: [
@@ -85,7 +85,7 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
   {
     apiName: 'qwen/image-2.1-turbo',
     providerModel: 'qwen-image-2.1-turbo',
-    uiName: 'Image 2.1 Turbo',
+    uiName: 'Qwen Image 2.1 Turbo',
     provider: 'alibaba-cloud',
     kind: 'image',
     workflows: [
@@ -166,7 +166,7 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
   {
     apiName: 'qwen/image-3',
     providerModel: 'qwen-image-3.0',
-    uiName: 'Image 3',
+    uiName: 'Qwen Image 3',
     provider: 'alibaba-cloud',
     kind: 'image',
     workflows: [
@@ -253,7 +253,7 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
   {
     apiName: 'qwen/image-3-pro',
     providerModel: 'qwen-image-3.0-pro',
-    uiName: 'Image 3 Pro',
+    uiName: 'Qwen Image 3 Pro',
     provider: 'alibaba-cloud',
     kind: 'image',
     workflows: [
@@ -338,79 +338,9 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
     ],
   },
   {
-    apiName: 'wan/2.5-i2i-preview',
-    providerModel: 'wan2.5-i2i-preview',
-    uiName: '2.5 I2i Preview',
-    provider: 'alibaba-cloud',
-    kind: 'image',
-    workflows: [
-      'image-to-image',
-    ],
-    schema: [
-      {
-        name: 'generation_prompt',
-        type: 'string',
-        tier: 'core',
-        description: 'Text description of the content to generate.',
-        required: true,
-      },
-      {
-        name: 'generation_size',
-        type: 'string',
-        tier: 'core',
-        description: 'Provider-native output size preset.',
-        default: '1280*1280',
-      },
-      {
-        name: 'generation_output_number',
-        type: 'integer',
-        tier: 'core',
-        description: 'Number of outputs to generate.',
-        default: 4,
-        max: 4,
-        min: 1,
-      },
-      {
-        name: 'generation_input_image_file',
-        type: 'url-array',
-        tier: 'core',
-        description: 'Input image files used as source or reference media.',
-        required: true,
-      },
-      {
-        name: 'generation_negative_prompt',
-        type: 'string',
-        tier: 'advanced',
-        description: 'Text describing content to avoid.',
-      },
-      {
-        name: 'generation_prompt_extend',
-        type: 'boolean',
-        tier: 'advanced',
-        description: 'Provider-native prompt enhancement setting.',
-        default: true,
-      },
-      {
-        name: 'generation_seed',
-        type: 'integer',
-        tier: 'advanced',
-        description: 'Random seed for reproducible generation.',
-        max: 2147483647,
-        min: 0,
-      },
-      {
-        name: 'generation_watermark',
-        type: 'boolean',
-        tier: 'advanced',
-        description: 'Provider-native watermark setting.',
-        default: false,
-      },
-    ],
-  },
-  {
     apiName: 'wan/2.6-image',
     providerModel: 'wan2.6-image',
-    uiName: '2.6 Image',
+    uiName: 'Wan 2.6 Image',
     provider: 'alibaba-cloud',
     kind: 'image',
     workflows: [
@@ -430,7 +360,7 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
         type: 'string',
         tier: 'core',
         description: 'Provider-native output size preset.',
-        default: '1280*1280',
+        default: '1K',
       },
       {
         name: 'generation_output_number',
@@ -494,7 +424,7 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
   {
     apiName: 'wan/2.6-t2i',
     providerModel: 'wan2.6-t2i',
-    uiName: '2.6 T2i',
+    uiName: 'Wan 2.6 T2I',
     provider: 'alibaba-cloud',
     kind: 'image',
     workflows: [
@@ -557,7 +487,7 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
   {
     apiName: 'wan/2.7-image',
     providerModel: 'wan2.7-image',
-    uiName: '2.7 Image',
+    uiName: 'Wan 2.7 Image',
     provider: 'alibaba-cloud',
     kind: 'image',
     workflows: [
@@ -640,7 +570,7 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
   {
     apiName: 'wan/2.7-image-pro',
     providerModel: 'wan2.7-image-pro',
-    uiName: '2.7 Image Pro',
+    uiName: 'Wan 2.7 Image Pro',
     provider: 'alibaba-cloud',
     kind: 'image',
     workflows: [
@@ -723,7 +653,7 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
   {
     apiName: 'z/image-turbo',
     providerModel: 'z-image-turbo',
-    uiName: 'Image Turbo',
+    uiName: 'Z Image Turbo',
     provider: 'alibaba-cloud',
     kind: 'image',
     workflows: [
@@ -764,7 +694,7 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
   {
     apiName: 'bfl/flux-2-flex',
     providerModel: 'flux-2-flex',
-    uiName: 'Flux 2 Flex',
+    uiName: 'FLUX 2 Flex',
     provider: 'black-forest-labs',
     kind: 'image',
     workflows: [
@@ -856,7 +786,7 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
   {
     apiName: 'bfl/flux-2-klein-4b',
     providerModel: 'flux-2-klein-4b',
-    uiName: 'Flux 2 Klein 4b',
+    uiName: 'FLUX 2 Klein 4B',
     provider: 'black-forest-labs',
     kind: 'image',
     workflows: [
@@ -923,74 +853,7 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
   {
     apiName: 'bfl/flux-2-klein-9b',
     providerModel: 'flux-2-klein-9b',
-    uiName: 'Flux 2 Klein 9b',
-    provider: 'black-forest-labs',
-    kind: 'image',
-    workflows: [
-      'text-to-image',
-      'image-to-image',
-    ],
-    schema: [
-      {
-        name: 'generation_prompt',
-        type: 'string',
-        tier: 'core',
-        description: 'Text description of the content to generate.',
-        required: true,
-      },
-      {
-        name: 'generation_width',
-        type: 'integer',
-        tier: 'core',
-        description: 'Output width in pixels.',
-        default: 0,
-        min: 64,
-      },
-      {
-        name: 'generation_height',
-        type: 'integer',
-        tier: 'core',
-        description: 'Output height in pixels.',
-        default: 0,
-        min: 64,
-      },
-      {
-        name: 'generation_output_format',
-        type: 'enum',
-        tier: 'core',
-        description: 'Generated file output format.',
-        default: 'jpeg',
-        enum: [
-          'jpeg',
-          'png',
-          'webp',
-        ],
-      },
-      {
-        name: 'generation_moderation',
-        type: 'boolean',
-        tier: 'core',
-        description: 'Unified moderation flag: true is stricter, false is more permissive.',
-        default: false,
-      },
-      {
-        name: 'generation_input_image_file',
-        type: 'url-array',
-        tier: 'core',
-        description: 'Input image files used as source or reference media.',
-      },
-      {
-        name: 'generation_seed',
-        type: 'integer',
-        tier: 'advanced',
-        description: 'Random seed for reproducible generation.',
-      },
-    ],
-  },
-  {
-    apiName: 'bfl/flux-2-klein-9b-preview',
-    providerModel: 'flux-2-klein-9b-preview',
-    uiName: 'Flux 2 Klein 9b Preview',
+    uiName: 'FLUX 2 Klein 9B',
     provider: 'black-forest-labs',
     kind: 'image',
     workflows: [
@@ -1057,7 +920,7 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
   {
     apiName: 'bfl/flux-2-max',
     providerModel: 'flux-2-max',
-    uiName: 'Flux 2 Max',
+    uiName: 'FLUX 2 Max',
     provider: 'black-forest-labs',
     kind: 'image',
     workflows: [
@@ -1131,81 +994,7 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
   {
     apiName: 'bfl/flux-2-pro',
     providerModel: 'flux-2-pro',
-    uiName: 'Flux 2 Pro',
-    provider: 'black-forest-labs',
-    kind: 'image',
-    workflows: [
-      'text-to-image',
-      'image-to-image',
-    ],
-    schema: [
-      {
-        name: 'generation_prompt',
-        type: 'string',
-        tier: 'core',
-        description: 'Text description of the content to generate.',
-        required: true,
-      },
-      {
-        name: 'generation_width',
-        type: 'integer',
-        tier: 'core',
-        description: 'Output width in pixels.',
-        default: 0,
-        min: 64,
-      },
-      {
-        name: 'generation_height',
-        type: 'integer',
-        tier: 'core',
-        description: 'Output height in pixels.',
-        default: 0,
-        min: 64,
-      },
-      {
-        name: 'generation_output_format',
-        type: 'enum',
-        tier: 'core',
-        description: 'Generated file output format.',
-        default: 'jpeg',
-        enum: [
-          'jpeg',
-          'png',
-          'webp',
-        ],
-      },
-      {
-        name: 'generation_moderation',
-        type: 'boolean',
-        tier: 'core',
-        description: 'Unified moderation flag: true is stricter, false is more permissive.',
-        default: false,
-      },
-      {
-        name: 'generation_input_image_file',
-        type: 'url-array',
-        tier: 'core',
-        description: 'Input image files used as source or reference media.',
-      },
-      {
-        name: 'generation_prompt_extend',
-        type: 'boolean',
-        tier: 'advanced',
-        description: 'Provider-native prompt enhancement setting.',
-        default: false,
-      },
-      {
-        name: 'generation_seed',
-        type: 'integer',
-        tier: 'advanced',
-        description: 'Random seed for reproducible generation.',
-      },
-    ],
-  },
-  {
-    apiName: 'bfl/flux-2-pro-preview',
-    providerModel: 'flux-2-pro-preview',
-    uiName: 'Flux 2 Pro Preview',
+    uiName: 'FLUX 2 Pro',
     provider: 'black-forest-labs',
     kind: 'image',
     workflows: [
@@ -1279,7 +1068,7 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
   {
     apiName: 'bfl/flux-3-image',
     providerModel: 'flux-3-image',
-    uiName: 'Flux 3 Image',
+    uiName: 'FLUX 3 Image',
     provider: 'black-forest-labs',
     kind: 'image',
     workflows: [
@@ -1375,7 +1164,7 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
   {
     apiName: 'bfl/flux-3-image-klein',
     providerModel: 'flux-3-image-klein',
-    uiName: 'Flux 3 Image Klein',
+    uiName: 'FLUX 3 Image Klein',
     provider: 'black-forest-labs',
     kind: 'image',
     workflows: [
@@ -1434,7 +1223,7 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
         tier: 'core',
         description: 'Output width in pixels.',
         max: 6256,
-        min: 256,
+        min: 64,
       },
       {
         name: 'generation_height',
@@ -1442,7 +1231,18 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
         tier: 'core',
         description: 'Output height in pixels.',
         max: 6256,
-        min: 256,
+        min: 64,
+      },
+      {
+        name: 'generation_output_format',
+        type: 'enum',
+        tier: 'core',
+        description: 'Generated file output format.',
+        default: 'jpeg',
+        enum: [
+          'jpeg',
+          'png',
+        ],
       },
       {
         name: 'generation_moderation',
@@ -1456,6 +1256,23 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
         type: 'url-array',
         tier: 'core',
         description: 'Input image files used as source or reference media.',
+      },
+      {
+        name: 'generation_seed',
+        type: 'integer',
+        tier: 'advanced',
+        description: 'Random seed for reproducible generation.',
+        max: 4294967295,
+        min: 0,
+      },
+      {
+        name: 'generation_steps',
+        type: 'integer',
+        tier: 'advanced',
+        description: 'Number of generation steps.',
+        default: 16,
+        max: 16,
+        min: 1,
       },
     ],
   },
@@ -1756,11 +1573,32 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
         description: 'Input image files used as source or reference media.',
       },
       {
+        name: 'generation_background',
+        type: 'enum',
+        tier: 'advanced',
+        description: 'Provider-native background setting.',
+        default: 'opaque',
+        enum: [
+          'transparent',
+          'opaque',
+        ],
+      },
+      {
         name: 'generation_layer_decomposition',
         type: 'boolean',
         tier: 'advanced',
         description: 'Provider-native layer decomposition mode.',
         default: false,
+      },
+      {
+        name: 'generation_prompt_extend_mode',
+        type: 'enum',
+        tier: 'advanced',
+        description: 'Provider-native prompt enhancement mode.',
+        default: 'standard',
+        enum: [
+          'standard',
+        ],
       },
       {
         name: 'generation_response_format',
@@ -1923,6 +1761,17 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
         description: 'Input image files used as source or reference media.',
       },
       {
+        name: 'generation_background',
+        type: 'enum',
+        tier: 'advanced',
+        description: 'Provider-native background setting.',
+        default: 'opaque',
+        enum: [
+          'transparent',
+          'opaque',
+        ],
+      },
+      {
         name: 'generation_layer_decomposition',
         type: 'boolean',
         tier: 'advanced',
@@ -2002,6 +1851,18 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
         description: 'Input image files used as source or reference media.',
       },
       {
+        name: 'generation_background',
+        type: 'enum',
+        tier: 'advanced',
+        description: 'Provider-native background setting.',
+        default: 'auto',
+        enum: [
+          'auto',
+          'transparent',
+          'opaque',
+        ],
+      },
+      {
         name: 'generation_layer_decomposition',
         type: 'boolean',
         tier: 'advanced',
@@ -2023,6 +1884,16 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
         tier: 'advanced',
         description: 'Rich-text OCR for layer decomposition.',
         default: false,
+      },
+      {
+        name: 'generation_prompt_extend_mode',
+        type: 'enum',
+        tier: 'advanced',
+        description: 'Provider-native prompt enhancement mode.',
+        default: 'standard',
+        enum: [
+          'standard',
+        ],
       },
       {
         name: 'generation_response_format',
@@ -2047,7 +1918,7 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
   {
     apiName: 'google/nano-banana',
     providerModel: 'gemini-2.5-flash-image',
-    uiName: 'Nano Banana',
+    uiName: 'Google Nano Banana',
     provider: 'google',
     kind: 'image',
     workflows: [
@@ -2102,7 +1973,7 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
   {
     apiName: 'google/nano-banana-2',
     providerModel: 'gemini-3.1-flash-image',
-    uiName: 'Nano Banana 2',
+    uiName: 'Google Nano Banana 2',
     provider: 'google',
     kind: 'image',
     workflows: [
@@ -2147,7 +2018,7 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
         description: 'Provider-native output resolution.',
         default: '1K',
         enum: [
-          '512',
+          '0.5K',
           '1K',
           '2K',
           '4K',
@@ -2182,7 +2053,7 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
   {
     apiName: 'google/nano-banana-2-lite',
     providerModel: 'gemini-3.1-flash-lite-image',
-    uiName: 'Nano Banana 2 Lite',
+    uiName: 'Google Nano Banana 2 Lite',
     provider: 'google',
     kind: 'image',
     workflows: [
@@ -2227,7 +2098,7 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
         description: 'Provider-native output resolution.',
         default: '1K',
         enum: [
-          '512',
+          '0.5K',
           '1K',
           '2K',
           '4K',
@@ -2255,7 +2126,7 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
   {
     apiName: 'google/nano-banana-2.1',
     providerModel: 'gemini-nano-banana-2.1',
-    uiName: 'Nano Banana 2.1',
+    uiName: 'Google Nano Banana 2.1',
     provider: 'google',
     kind: 'image',
     workflows: [
@@ -2335,7 +2206,7 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
   {
     apiName: 'google/nano-banana-pro',
     providerModel: 'gemini-3-pro-image',
-    uiName: 'Nano Banana Pro',
+    uiName: 'Google Nano Banana Pro',
     provider: 'google',
     kind: 'image',
     workflows: [
@@ -2397,9 +2268,9 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
     ],
   },
   {
-    apiName: 'gpt/chatgpt-image-latest',
+    apiName: 'openai/chatgpt-image-latest',
     providerModel: 'chatgpt-image-latest',
-    uiName: 'Chatgpt Image Latest',
+    uiName: 'OpenAI ChatGPT Image Latest',
     provider: 'openai',
     kind: 'image',
     workflows: [
@@ -2552,9 +2423,9 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
     ],
   },
   {
-    apiName: 'gpt/image-1-mini',
+    apiName: 'openai/image-1-mini',
     providerModel: 'gpt-image-1-mini',
-    uiName: 'Image 1 Mini',
+    uiName: 'OpenAI Image 1 Mini',
     provider: 'openai',
     kind: 'image',
     workflows: [
@@ -2714,9 +2585,9 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
     ],
   },
   {
-    apiName: 'gpt/image-1.5',
+    apiName: 'openai/image-1.5',
     providerModel: 'gpt-image-1.5',
-    uiName: 'Image 1.5',
+    uiName: 'OpenAI Image 1.5',
     provider: 'openai',
     kind: 'image',
     workflows: [
@@ -2877,9 +2748,9 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
     ],
   },
   {
-    apiName: 'gpt/image-2',
+    apiName: 'openai/image-2',
     providerModel: 'gpt-image-2',
-    uiName: 'Image 2',
+    uiName: 'OpenAI Image 2',
     provider: 'openai',
     kind: 'image',
     workflows: [
@@ -3030,162 +2901,9 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
     ],
   },
   {
-    apiName: 'gpt/image-2-2026-04-21',
-    providerModel: 'gpt-image-2-2026-04-21',
-    uiName: 'Image 2 2026 04 21',
-    provider: 'openai',
-    kind: 'image',
-    workflows: [
-      'text-to-image',
-      'image-to-image',
-    ],
-    schema: [
-      {
-        name: 'generation_prompt',
-        type: 'string',
-        tier: 'core',
-        description: 'Text description of the content to generate.',
-        required: true,
-      },
-      {
-        name: 'generation_size',
-        type: 'string',
-        tier: 'core',
-        description: 'Provider-native output size preset.',
-        default: 'auto',
-      },
-      {
-        name: 'generation_output_format',
-        type: 'enum',
-        tier: 'core',
-        description: 'Generated file output format.',
-        default: 'png',
-        enum: [
-          'png',
-          'webp',
-          'jpeg',
-          'gif',
-          'svg',
-        ],
-      },
-      {
-        name: 'generation_output_number',
-        type: 'integer',
-        tier: 'core',
-        description: 'Number of outputs to generate.',
-        default: 1,
-        max: 10,
-        min: 1,
-      },
-      {
-        name: 'generation_moderation',
-        type: 'boolean',
-        tier: 'core',
-        description: 'Unified moderation flag: true is stricter, false is more permissive.',
-        default: false,
-      },
-      {
-        name: 'generation_input_image_file',
-        type: 'url-array',
-        tier: 'core',
-        description: 'Input image files used as source or reference media.',
-      },
-      {
-        name: 'generation_background',
-        type: 'enum',
-        tier: 'advanced',
-        description: 'Provider-native background setting.',
-        default: 'auto',
-        enum: [
-          'transparent',
-          'opaque',
-          'auto',
-        ],
-      },
-      {
-        name: 'generation_complexity',
-        type: 'enum',
-        tier: 'advanced',
-        description: 'Computation spent planning the image.',
-        enum: [
-          'low',
-          'medium',
-          'high',
-        ],
-      },
-      {
-        name: 'generation_frame_count',
-        type: 'integer',
-        tier: 'advanced',
-        description: 'Number of frames for GIF output.',
-        max: 16,
-        min: 2,
-      },
-      {
-        name: 'generation_frame_duration_ms',
-        type: 'integer',
-        tier: 'advanced',
-        description: 'Delay per GIF frame in milliseconds.',
-        min: 20,
-      },
-      {
-        name: 'generation_markup',
-        type: 'url',
-        tier: 'advanced',
-        description: 'Transparent overlay image for editing guidance.',
-      },
-      {
-        name: 'generation_mask',
-        type: 'url',
-        tier: 'advanced',
-        description: 'Mask reference file.',
-      },
-      {
-        name: 'generation_output_compression',
-        type: 'integer',
-        tier: 'advanced',
-        description: 'Output compression level.',
-        default: 100,
-        max: 100,
-        min: 0,
-      },
-      {
-        name: 'generation_partial_images',
-        type: 'integer',
-        tier: 'advanced',
-        description: 'Number of partial images.',
-        default: 0,
-        max: 3,
-        min: 0,
-      },
-      {
-        name: 'generation_quality',
-        type: 'enum',
-        tier: 'advanced',
-        description: 'Provider-native quality setting.',
-        default: 'auto',
-        enum: [
-          'low',
-          'medium',
-          'high',
-          'auto',
-          'standard',
-          'hd',
-        ],
-      },
-      {
-        name: 'generation_stream',
-        type: 'boolean',
-        tier: 'advanced',
-        description: 'Provider-native streaming setting.',
-        default: false,
-      },
-    ],
-  },
-  {
-    apiName: 'gpt/image-2.5-flare',
+    apiName: 'openai/image-2.5-flare',
     providerModel: 'gpt-image-2.5-flare',
-    uiName: 'Image 2.5 Flare',
+    uiName: 'OpenAI Image 2.5 Flare',
     provider: 'openai',
     kind: 'image',
     workflows: [
@@ -3338,164 +3056,9 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
     ],
   },
   {
-    apiName: 'gpt/image-2.5-flare-2026-09-08',
-    providerModel: 'gpt-image-2.5-flare-2026-09-08',
-    uiName: 'Image 2.5 Flare 2026 09 08',
-    provider: 'openai',
-    kind: 'image',
-    workflows: [
-      'text-to-image',
-      'image-to-image',
-    ],
-    schema: [
-      {
-        name: 'generation_prompt',
-        type: 'string',
-        tier: 'core',
-        description: 'Text description of the content to generate.',
-        required: true,
-      },
-      {
-        name: 'generation_size',
-        type: 'string',
-        tier: 'core',
-        description: 'Provider-native output size preset.',
-        default: 'auto',
-      },
-      {
-        name: 'generation_output_format',
-        type: 'enum',
-        tier: 'core',
-        description: 'Generated file output format.',
-        default: 'png',
-        enum: [
-          'png',
-          'webp',
-          'jpeg',
-          'gif',
-          'svg',
-        ],
-      },
-      {
-        name: 'generation_output_number',
-        type: 'integer',
-        tier: 'core',
-        description: 'Number of outputs to generate.',
-        default: 1,
-        max: 10,
-        min: 1,
-      },
-      {
-        name: 'generation_moderation',
-        type: 'boolean',
-        tier: 'core',
-        description: 'Unified moderation flag: true is stricter, false is more permissive.',
-        default: false,
-      },
-      {
-        name: 'generation_input_image_file',
-        type: 'url-array',
-        tier: 'core',
-        description: 'Input image files used as source or reference media.',
-      },
-      {
-        name: 'generation_background',
-        type: 'enum',
-        tier: 'advanced',
-        description: 'Provider-native background setting.',
-        default: 'auto',
-        enum: [
-          'transparent',
-          'opaque',
-          'auto',
-        ],
-      },
-      {
-        name: 'generation_complexity',
-        type: 'enum',
-        tier: 'advanced',
-        description: 'Computation spent planning the image.',
-        enum: [
-          'low',
-          'medium',
-          'high',
-        ],
-      },
-      {
-        name: 'generation_frame_count',
-        type: 'integer',
-        tier: 'advanced',
-        description: 'Number of frames for GIF output.',
-        max: 16,
-        min: 2,
-      },
-      {
-        name: 'generation_frame_duration_ms',
-        type: 'integer',
-        tier: 'advanced',
-        description: 'Delay per GIF frame in milliseconds.',
-        min: 20,
-      },
-      {
-        name: 'generation_markup',
-        type: 'url',
-        tier: 'advanced',
-        description: 'Transparent overlay image for editing guidance.',
-      },
-      {
-        name: 'generation_mask',
-        type: 'url',
-        tier: 'advanced',
-        description: 'Mask reference file.',
-      },
-      {
-        name: 'generation_output_compression',
-        type: 'integer',
-        tier: 'advanced',
-        description: 'Output compression level.',
-        default: 100,
-        max: 100,
-        min: 0,
-      },
-      {
-        name: 'generation_partial_images',
-        type: 'integer',
-        tier: 'advanced',
-        description: 'Number of partial images.',
-        default: 0,
-        max: 3,
-        min: 0,
-      },
-      {
-        name: 'generation_quality',
-        type: 'enum',
-        tier: 'advanced',
-        description: 'Provider-native quality setting.',
-        default: 'auto',
-        enum: [
-          'low',
-          'medium',
-          'high',
-          'xhigh',
-          'max',
-          'auto',
-          'standard',
-          'hd',
-        ],
-      },
-      {
-        name: 'generation_stream',
-        type: 'boolean',
-        tier: 'advanced',
-        description: 'Provider-native streaming setting.',
-        default: false,
-      },
-    ],
-  },
-  {
-    apiName: 'gpt/image-2.5-sunburst',
+    apiName: 'openai/image-2.5-sunburst',
     providerModel: 'gpt-image-2.5-sunburst',
-    uiName: 'Image 2.5 Sunburst',
+    uiName: 'OpenAI Image 2.5 Sunburst',
     provider: 'openai',
     kind: 'image',
     workflows: [
@@ -3648,164 +3211,9 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
     ],
   },
   {
-    apiName: 'gpt/image-2.5-sunburst-2026-09-08',
-    providerModel: 'gpt-image-2.5-sunburst-2026-09-08',
-    uiName: 'Image 2.5 Sunburst 2026 09 08',
-    provider: 'openai',
-    kind: 'image',
-    workflows: [
-      'text-to-image',
-      'image-to-image',
-    ],
-    schema: [
-      {
-        name: 'generation_prompt',
-        type: 'string',
-        tier: 'core',
-        description: 'Text description of the content to generate.',
-        required: true,
-      },
-      {
-        name: 'generation_size',
-        type: 'string',
-        tier: 'core',
-        description: 'Provider-native output size preset.',
-        default: 'auto',
-      },
-      {
-        name: 'generation_output_format',
-        type: 'enum',
-        tier: 'core',
-        description: 'Generated file output format.',
-        default: 'png',
-        enum: [
-          'png',
-          'webp',
-          'jpeg',
-          'gif',
-          'svg',
-        ],
-      },
-      {
-        name: 'generation_output_number',
-        type: 'integer',
-        tier: 'core',
-        description: 'Number of outputs to generate.',
-        default: 1,
-        max: 10,
-        min: 1,
-      },
-      {
-        name: 'generation_moderation',
-        type: 'boolean',
-        tier: 'core',
-        description: 'Unified moderation flag: true is stricter, false is more permissive.',
-        default: false,
-      },
-      {
-        name: 'generation_input_image_file',
-        type: 'url-array',
-        tier: 'core',
-        description: 'Input image files used as source or reference media.',
-      },
-      {
-        name: 'generation_background',
-        type: 'enum',
-        tier: 'advanced',
-        description: 'Provider-native background setting.',
-        default: 'auto',
-        enum: [
-          'transparent',
-          'opaque',
-          'auto',
-        ],
-      },
-      {
-        name: 'generation_complexity',
-        type: 'enum',
-        tier: 'advanced',
-        description: 'Computation spent planning the image.',
-        enum: [
-          'low',
-          'medium',
-          'high',
-        ],
-      },
-      {
-        name: 'generation_frame_count',
-        type: 'integer',
-        tier: 'advanced',
-        description: 'Number of frames for GIF output.',
-        max: 16,
-        min: 2,
-      },
-      {
-        name: 'generation_frame_duration_ms',
-        type: 'integer',
-        tier: 'advanced',
-        description: 'Delay per GIF frame in milliseconds.',
-        min: 20,
-      },
-      {
-        name: 'generation_markup',
-        type: 'url',
-        tier: 'advanced',
-        description: 'Transparent overlay image for editing guidance.',
-      },
-      {
-        name: 'generation_mask',
-        type: 'url',
-        tier: 'advanced',
-        description: 'Mask reference file.',
-      },
-      {
-        name: 'generation_output_compression',
-        type: 'integer',
-        tier: 'advanced',
-        description: 'Output compression level.',
-        default: 100,
-        max: 100,
-        min: 0,
-      },
-      {
-        name: 'generation_partial_images',
-        type: 'integer',
-        tier: 'advanced',
-        description: 'Number of partial images.',
-        default: 0,
-        max: 3,
-        min: 0,
-      },
-      {
-        name: 'generation_quality',
-        type: 'enum',
-        tier: 'advanced',
-        description: 'Provider-native quality setting.',
-        default: 'auto',
-        enum: [
-          'low',
-          'medium',
-          'high',
-          'xhigh',
-          'max',
-          'auto',
-          'standard',
-          'hd',
-        ],
-      },
-      {
-        name: 'generation_stream',
-        type: 'boolean',
-        tier: 'advanced',
-        description: 'Provider-native streaming setting.',
-        default: false,
-      },
-    ],
-  },
-  {
-    apiName: 'gpt/image-2.6-flare',
+    apiName: 'openai/image-2.6-flare',
     providerModel: 'gpt-image-2.6-flare',
-    uiName: 'Image 2.6 Flare',
+    uiName: 'OpenAI Image 2.6 Flare',
     provider: 'openai',
     kind: 'image',
     workflows: [
@@ -3958,9 +3366,9 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
     ],
   },
   {
-    apiName: 'gpt/image-2.6-sunburst',
+    apiName: 'openai/image-2.6-sunburst',
     providerModel: 'gpt-image-2.6-sunburst',
-    uiName: 'Image 2.6 Sunburst',
+    uiName: 'OpenAI Image 2.6 Sunburst',
     provider: 'openai',
     kind: 'image',
     workflows: [
@@ -4115,7 +3523,7 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
   {
     apiName: 'runway/gen-4-image',
     providerModel: 'gen4_image',
-    uiName: 'Gen 4 Image',
+    uiName: 'Runway Gen 4 Image',
     provider: 'runway',
     kind: 'image',
     workflows: [
@@ -4187,7 +3595,7 @@ export const SEMANTIC_LADY_IMAGE_MODELS = [
   {
     apiName: 'runway/gen-4-image-turbo',
     providerModel: 'gen4_image_turbo',
-    uiName: 'Gen 4 Image Turbo',
+    uiName: 'Runway Gen 4 Image Turbo',
     provider: 'runway',
     kind: 'image',
     workflows: [
@@ -4262,7 +3670,7 @@ export const SEMANTIC_LADY_VIDEO_MODELS = [
   {
     apiName: 'happyhorse/1.0-i2v',
     providerModel: 'happyhorse-1.0-i2v',
-    uiName: '1.0 I2v',
+    uiName: 'HappyHorse 1.0 I2V',
     provider: 'alibaba-cloud',
     kind: 'video',
     workflows: [
@@ -4323,7 +3731,7 @@ export const SEMANTIC_LADY_VIDEO_MODELS = [
   {
     apiName: 'happyhorse/1.0-r2v',
     providerModel: 'happyhorse-1.0-r2v',
-    uiName: '1.0 R2v',
+    uiName: 'HappyHorse 1.0 R2V',
     provider: 'alibaba-cloud',
     kind: 'video',
     workflows: [
@@ -4381,12 +3789,7 @@ export const SEMANTIC_LADY_VIDEO_MODELS = [
         type: 'url-array',
         tier: 'core',
         description: 'Input image files used as source or reference media.',
-      },
-      {
-        name: 'generation_input_video_file',
-        type: 'url-array',
-        tier: 'core',
-        description: 'Input video files used as source or reference media.',
+        required: true,
       },
       {
         name: 'generation_seed',
@@ -4408,7 +3811,7 @@ export const SEMANTIC_LADY_VIDEO_MODELS = [
   {
     apiName: 'happyhorse/1.0-t2v',
     providerModel: 'happyhorse-1.0-t2v',
-    uiName: '1.0 T2v',
+    uiName: 'HappyHorse 1.0 T2V',
     provider: 'alibaba-cloud',
     kind: 'video',
     workflows: [
@@ -4481,7 +3884,7 @@ export const SEMANTIC_LADY_VIDEO_MODELS = [
   {
     apiName: 'happyhorse/1.0-video-edit',
     providerModel: 'happyhorse-1.0-video-edit',
-    uiName: '1.0 Video Edit',
+    uiName: 'HappyHorse 1.0 Video Edit',
     provider: 'alibaba-cloud',
     kind: 'video',
     workflows: [
@@ -4550,7 +3953,7 @@ export const SEMANTIC_LADY_VIDEO_MODELS = [
   {
     apiName: 'happyhorse/1.1-i2v',
     providerModel: 'happyhorse-1.1-i2v',
-    uiName: '1.1 I2v',
+    uiName: 'HappyHorse 1.1 I2V',
     provider: 'alibaba-cloud',
     kind: 'video',
     workflows: [
@@ -4611,7 +4014,7 @@ export const SEMANTIC_LADY_VIDEO_MODELS = [
   {
     apiName: 'happyhorse/1.1-r2v',
     providerModel: 'happyhorse-1.1-r2v',
-    uiName: '1.1 R2v',
+    uiName: 'HappyHorse 1.1 R2V',
     provider: 'alibaba-cloud',
     kind: 'video',
     workflows: [
@@ -4691,7 +4094,7 @@ export const SEMANTIC_LADY_VIDEO_MODELS = [
   {
     apiName: 'happyhorse/1.1-t2v',
     providerModel: 'happyhorse-1.1-t2v',
-    uiName: '1.1 T2v',
+    uiName: 'HappyHorse 1.1 T2V',
     provider: 'alibaba-cloud',
     kind: 'video',
     workflows: [
@@ -4762,111 +4165,9 @@ export const SEMANTIC_LADY_VIDEO_MODELS = [
     ],
   },
   {
-    apiName: 'wan/2.2-animate-mix',
-    providerModel: 'wan2.2-animate-mix',
-    uiName: '2.2 Animate Mix',
-    provider: 'alibaba-cloud',
-    kind: 'video',
-    workflows: [
-      'animation',
-    ],
-    schema: [
-      {
-        name: 'generation_input_image_file',
-        type: 'url-array',
-        tier: 'core',
-        description: 'Input image files used as source or reference media.',
-        required: true,
-      },
-      {
-        name: 'generation_input_video_file',
-        type: 'url-array',
-        tier: 'core',
-        description: 'Input video files used as source or reference media.',
-        required: true,
-      },
-      {
-        name: 'generation_check_image',
-        type: 'boolean',
-        tier: 'advanced',
-        description: 'Provider-native input image check setting.',
-        default: true,
-      },
-      {
-        name: 'generation_mode',
-        type: 'enum',
-        tier: 'advanced',
-        description: 'Provider-native mode setting.',
-        required: true,
-        enum: [
-          'wan-std',
-          'wan-pro',
-        ],
-      },
-      {
-        name: 'generation_watermark',
-        type: 'boolean',
-        tier: 'advanced',
-        description: 'Provider-native watermark setting.',
-        default: false,
-      },
-    ],
-  },
-  {
-    apiName: 'wan/2.2-animate-move',
-    providerModel: 'wan2.2-animate-move',
-    uiName: '2.2 Animate Move',
-    provider: 'alibaba-cloud',
-    kind: 'video',
-    workflows: [
-      'animation',
-    ],
-    schema: [
-      {
-        name: 'generation_input_image_file',
-        type: 'url-array',
-        tier: 'core',
-        description: 'Input image files used as source or reference media.',
-        required: true,
-      },
-      {
-        name: 'generation_input_video_file',
-        type: 'url-array',
-        tier: 'core',
-        description: 'Input video files used as source or reference media.',
-        required: true,
-      },
-      {
-        name: 'generation_check_image',
-        type: 'boolean',
-        tier: 'advanced',
-        description: 'Provider-native input image check setting.',
-        default: true,
-      },
-      {
-        name: 'generation_mode',
-        type: 'enum',
-        tier: 'advanced',
-        description: 'Provider-native mode setting.',
-        required: true,
-        enum: [
-          'wan-std',
-          'wan-pro',
-        ],
-      },
-      {
-        name: 'generation_watermark',
-        type: 'boolean',
-        tier: 'advanced',
-        description: 'Provider-native watermark setting.',
-        default: false,
-      },
-    ],
-  },
-  {
     apiName: 'wan/2.7-i2v-2026-04-25',
     providerModel: 'wan2.7-i2v-2026-04-25',
-    uiName: '2.7 I2v 2026 04 25',
+    uiName: 'Wan 2.7 I2V',
     provider: 'alibaba-cloud',
     kind: 'video',
     workflows: [
@@ -4957,7 +4258,7 @@ export const SEMANTIC_LADY_VIDEO_MODELS = [
   {
     apiName: 'wan/2.7-r2v',
     providerModel: 'wan2.7-r2v',
-    uiName: '2.7 R2v',
+    uiName: 'Wan 2.7 R2V',
     provider: 'alibaba-cloud',
     kind: 'video',
     workflows: [
@@ -5056,7 +4357,7 @@ export const SEMANTIC_LADY_VIDEO_MODELS = [
   {
     apiName: 'wan/2.7-t2v',
     providerModel: 'wan2.7-t2v',
-    uiName: '2.7 T2v',
+    uiName: 'Wan 2.7 T2V',
     provider: 'alibaba-cloud',
     kind: 'video',
     workflows: [
@@ -5143,7 +4444,7 @@ export const SEMANTIC_LADY_VIDEO_MODELS = [
   {
     apiName: 'wan/2.7-videoedit',
     providerModel: 'wan2.7-videoedit',
-    uiName: '2.7 Videoedit',
+    uiName: 'Wan 2.7 Video Edit',
     provider: 'alibaba-cloud',
     kind: 'video',
     workflows: [
@@ -5246,7 +4547,7 @@ export const SEMANTIC_LADY_VIDEO_MODELS = [
   {
     apiName: 'wan/3.0-video',
     providerModel: 'wan3.0-video',
-    uiName: '3.0 Video',
+    uiName: 'Wan 3.0 Video',
     provider: 'alibaba-cloud',
     kind: 'video',
     workflows: [
@@ -5355,7 +4656,7 @@ export const SEMANTIC_LADY_VIDEO_MODELS = [
   {
     apiName: 'wan/3.0-video-prime',
     providerModel: 'wan3.0-video-prime',
-    uiName: '3.0 Video Prime',
+    uiName: 'Wan 3.0 Video Prime',
     provider: 'alibaba-cloud',
     kind: 'video',
     workflows: [
@@ -5464,7 +4765,7 @@ export const SEMANTIC_LADY_VIDEO_MODELS = [
   {
     apiName: 'bfl/flux-3-video',
     providerModel: 'flux-3-video',
-    uiName: 'Flux 3 Video',
+    uiName: 'FLUX 3 Video',
     provider: 'black-forest-labs',
     kind: 'video',
     workflows: [
@@ -5664,12 +4965,6 @@ export const SEMANTIC_LADY_VIDEO_MODELS = [
         default: false,
       },
       {
-        name: 'generation_safety_identifier',
-        type: 'string',
-        tier: 'advanced',
-        description: 'Provider-native safety identifier.',
-      },
-      {
         name: 'generation_seed',
         type: 'integer',
         tier: 'advanced',
@@ -5782,23 +5077,11 @@ export const SEMANTIC_LADY_VIDEO_MODELS = [
         min: 29,
       },
       {
-        name: 'generation_last_frame',
-        type: 'url',
-        tier: 'advanced',
-        description: 'Last-frame reference file.',
-      },
-      {
         name: 'generation_return_last_frame',
         type: 'boolean',
         tier: 'advanced',
         description: 'Provider-native last-frame return setting.',
         default: false,
-      },
-      {
-        name: 'generation_safety_identifier',
-        type: 'string',
-        tier: 'advanced',
-        description: 'Provider-native safety identifier.',
       },
       {
         name: 'generation_seed',
@@ -5941,21 +5224,6 @@ export const SEMANTIC_LADY_VIDEO_MODELS = [
         default: false,
       },
       {
-        name: 'generation_safety_identifier',
-        type: 'string',
-        tier: 'advanced',
-        description: 'Provider-native safety identifier.',
-      },
-      {
-        name: 'generation_seed',
-        type: 'integer',
-        tier: 'advanced',
-        description: 'Random seed for reproducible generation.',
-        default: -1,
-        max: 4294967295,
-        min: -1,
-      },
-      {
         name: 'generation_watermark',
         type: 'boolean',
         tier: 'advanced',
@@ -6074,21 +5342,6 @@ export const SEMANTIC_LADY_VIDEO_MODELS = [
         default: false,
       },
       {
-        name: 'generation_safety_identifier',
-        type: 'string',
-        tier: 'advanced',
-        description: 'Provider-native safety identifier.',
-      },
-      {
-        name: 'generation_seed',
-        type: 'integer',
-        tier: 'advanced',
-        description: 'Random seed for reproducible generation.',
-        default: -1,
-        max: 4294967295,
-        min: -1,
-      },
-      {
         name: 'generation_watermark',
         type: 'boolean',
         tier: 'advanced',
@@ -6205,21 +5458,6 @@ export const SEMANTIC_LADY_VIDEO_MODELS = [
         tier: 'advanced',
         description: 'Provider-native last-frame return setting.',
         default: false,
-      },
-      {
-        name: 'generation_safety_identifier',
-        type: 'string',
-        tier: 'advanced',
-        description: 'Provider-native safety identifier.',
-      },
-      {
-        name: 'generation_seed',
-        type: 'integer',
-        tier: 'advanced',
-        description: 'Random seed for reproducible generation.',
-        default: -1,
-        max: 4294967295,
-        min: -1,
       },
       {
         name: 'generation_watermark',
@@ -6344,6 +5582,19 @@ export const SEMANTIC_LADY_VIDEO_MODELS = [
         description: 'Last-frame reference file.',
       },
       {
+        name: 'generation_omni_reference_task_type',
+        type: 'enum',
+        tier: 'advanced',
+        description: 'Task type hint for omni reference-to-video generation.',
+        default: 'auto',
+        enum: [
+          'auto',
+          'reference',
+          'edit',
+          'extend',
+        ],
+      },
+      {
         name: 'generation_priority',
         type: 'integer',
         tier: 'advanced',
@@ -6358,21 +5609,6 @@ export const SEMANTIC_LADY_VIDEO_MODELS = [
         tier: 'advanced',
         description: 'Provider-native last-frame return setting.',
         default: false,
-      },
-      {
-        name: 'generation_safety_identifier',
-        type: 'string',
-        tier: 'advanced',
-        description: 'Provider-native safety identifier.',
-      },
-      {
-        name: 'generation_seed',
-        type: 'integer',
-        tier: 'advanced',
-        description: 'Random seed for reproducible generation.',
-        default: -1,
-        max: 4294967295,
-        min: -1,
       },
       {
         name: 'generation_watermark',
@@ -6488,6 +5724,19 @@ export const SEMANTIC_LADY_VIDEO_MODELS = [
         description: 'Last-frame reference file.',
       },
       {
+        name: 'generation_omni_reference_task_type',
+        type: 'enum',
+        tier: 'advanced',
+        description: 'Task type hint for omni reference-to-video generation.',
+        default: 'auto',
+        enum: [
+          'auto',
+          'reference',
+          'edit',
+          'extend',
+        ],
+      },
+      {
         name: 'generation_priority',
         type: 'integer',
         tier: 'advanced',
@@ -6504,21 +5753,6 @@ export const SEMANTIC_LADY_VIDEO_MODELS = [
         default: false,
       },
       {
-        name: 'generation_safety_identifier',
-        type: 'string',
-        tier: 'advanced',
-        description: 'Provider-native safety identifier.',
-      },
-      {
-        name: 'generation_seed',
-        type: 'integer',
-        tier: 'advanced',
-        description: 'Random seed for reproducible generation.',
-        default: -1,
-        max: 4294967295,
-        min: -1,
-      },
-      {
         name: 'generation_watermark',
         type: 'boolean',
         tier: 'advanced',
@@ -6530,7 +5764,7 @@ export const SEMANTIC_LADY_VIDEO_MODELS = [
   {
     apiName: 'google/omni-flash',
     providerModel: 'gemini-omni-1.2-flash',
-    uiName: 'Omni Flash',
+    uiName: 'Google Omni Flash',
     provider: 'google',
     kind: 'video',
     workflows: [
@@ -6585,6 +5819,12 @@ export const SEMANTIC_LADY_VIDEO_MODELS = [
         description: 'Input image files used as source or reference media.',
       },
       {
+        name: 'generation_input_video_file',
+        type: 'url-array',
+        tier: 'core',
+        description: 'Input video files used as source or reference media.',
+      },
+      {
         name: 'generation_last_frame',
         type: 'url',
         tier: 'advanced',
@@ -6595,7 +5835,7 @@ export const SEMANTIC_LADY_VIDEO_MODELS = [
   {
     apiName: 'runway/aleph-2',
     providerModel: 'aleph2',
-    uiName: 'Aleph 2',
+    uiName: 'Runway Aleph 2',
     provider: 'runway',
     kind: 'video',
     workflows: [
@@ -6684,7 +5924,7 @@ export const SEMANTIC_LADY_VIDEO_MODELS = [
   {
     apiName: 'runway/gen-4-turbo',
     providerModel: 'gen4_turbo',
-    uiName: 'Gen 4 Turbo',
+    uiName: 'Runway Gen 4 Turbo',
     provider: 'runway',
     kind: 'video',
     workflows: [
@@ -6747,7 +5987,7 @@ export const SEMANTIC_LADY_VIDEO_MODELS = [
   {
     apiName: 'runway/gen-4.5',
     providerModel: 'gen4.5',
-    uiName: 'Gen 4.5',
+    uiName: 'Runway Gen 4.5',
     provider: 'runway',
     kind: 'video',
     workflows: [

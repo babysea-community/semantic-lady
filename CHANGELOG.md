@@ -4,6 +4,60 @@ All notable changes will be documented here. The format follows [Keep a Changelo
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-03
+
+Full-catalog hardening pass against provider documentation. The model catalog goes from 71 to 63 models (38 image + 25 video) with 8 deprecated models removed, field-level fixes across all six providers, and dead code cleanup.
+
+### Fixed — Schema Corrections
+
+**Black Forest Labs**
+
+- `flux-3-image-klein`: added missing `default: 16` to `steps` field.
+
+**BytePlus**
+
+- `dola-seedream-5-0-flash-260915`: added missing `optimize_prompt_options.mode` field (`standard` only).
+- `dola-seedream-5-5-261028`: added missing `optimize_prompt_options.mode` field (`standard` only) and `safety_identifier` field.
+- `dreamina-seedance-2-5-260628`, `dreamina-seedance-2-5-flash-261115`: added missing `omni_reference_task_type` field (`auto`, `reference`, `edit`, `extend`; default `auto`) for task-type constraint validation.
+
+**Google**
+
+- `gemini-3.1-flash-image`, `gemini-3.1-flash-lite-image`: corrected resolution enum value from `512` to `0.5K` per API specification (uppercase K notation required).
+
+**Alibaba Cloud**
+
+- `wan2.6-image`: corrected `parameters.size` default from `1280*1280` to `1K` (default for image editing mode with `enable_interleave=false`).
+- `happyhorse-1.0-r2v`: removed undocumented `reference_video` from `input.media[].type` enum (docs only support `reference_image`).
+- `wan2.7-r2v`: added missing `first_frame` to `input.media[].type` enum (docs confirm first-frame + reference joint control).
+
+### Added
+
+- Added `generation_omni_reference_task_type` semantic field and description for BytePlus Seedance 2.5 series task-type hinting.
+- Added `generation_input_video_file` to Gemini Omni 1.2 Flash raw schema for video editing and extension via the Files API.
+- Added hardening test assertions for Google Nano Banana image model field presence, Omni Flash video input, and Runway gen4.5/aleph2 output format and ProRes profile fields.
+
+### Changed
+
+- Reordered raw model schemas: Alibaba Cloud video models are now grouped under the Alibaba Cloud section (were misplaced after Black Forest Labs).
+- Catalog count: 71 → 63 models (38 image, 25 video).
+
+### Removed — Deprecated Models (8 removed)
+
+**Alibaba Cloud (3 removed)**: `wan2.5-i2i-preview` (superseded by wan2.6/2.7 image models), `wan2.2-animate-mix`, `wan2.2-animate-move` (specialized animation models no longer in active use).
+
+**Black Forest Labs (2 removed)**: `flux-2-pro-preview`, `flux-2-klein-9b-preview` — preview models removed in favor of stable counterparts.
+
+**OpenAI (3 removed)**: `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare-2026-09-08` — dated snapshots removed; use the base model names instead.
+
+### Removed — Dead Code Cleanup
+
+- Removed `character` and `animation` workflow types from `SemanticWorkflow` union (no models use them).
+- Removed `CHARACTER_TYPE_FILE_MAP` export and character.uri polymorphic resolution logic from the refiner.
+- Removed 16 orphaned `GENERATION_PREFIX_MAP` entries: `bodyControl`, `expressionIntensity`, `generateAudio`, `image_prompt_strength`, `input.function`, `input.mask_image_url`, `negativePrompt`, `raw`, `parameters.mode` (animate), `parameters.strength`, `parameters.top_scale`, `parameters.bottom_scale`, `parameters.left_scale`, `parameters.right_scale`, `parameters.upscale_factor`, `parameters.is_sketch`.
+- Removed 6 orphaned `INPUT_FILE_MAP` entries: `input.base_image_url`, `input.images`, `input.image_url`, `image_prompt`, `references[].uri`, `reference.uri`, `input.video_url`.
+- Removed 6 orphaned `SKIP_FIELDS` entries: `character.type`, `reference.type`, `references[].type`, `version`, `draft_cache`, `user`.
+- Removed orphaned description: `generation_check_image`.
+
 ## [0.7.0] - 2026-11-29
 
 Complete provider documentation re-audit. The model catalog goes from 57 to 71 models (44 image + 27 video) with 34 models added, 20 deprecated models removed, and schema updates across all six providers.
@@ -11,48 +65,59 @@ Complete provider documentation re-audit. The model catalog goes from 57 to 71 m
 ### Added — New Models (34 added)
 
 **Alibaba Cloud (8 new)**
+
 - `qwen/image-2.1-pro`, `qwen/image-2.1-turbo`, `qwen/image-3`, `qwen/image-3-pro` — Qwen Image 2.1/3.0 series replacing the deprecated Qwen 1.x and 2.0 models.
 - `happyhorse/1.1-t2v`, `happyhorse/1.1-i2v`, `happyhorse/1.1-r2v` — HappyHorse 1.1 series with 480P/720P/1080P resolution support.
 - `wan/3.0-video`, `wan/3.0-video-prime` — Wan 3.0 all-in-one video generation (text, image, reference, editing, extension) with up to 30s duration at 30fps. Prime variant offers priority-tier inference routing.
 
 **Black Forest Labs (5 new)**
+
 - `bfl/flux-2-pro-preview`, `bfl/flux-2-klein-9b-preview` — FLUX 2 preview models.
 - `bfl/flux-3-image`, `bfl/flux-3-image-klein`, `bfl/flux-3-video` — FLUX 3 series with new `images` array input, resolution tiers, search grounding, and multi-mode video generation (t2v, i2v, v2v, draft_enhance).
 
 **BytePlus (5 new)**
+
 - `bytedance/seedream-5`, `bytedance/seedream-5-flash`, `bytedance/seedream-5-pro`, `bytedance/seedream-5.5` — Seedream 5.x series with layer decomposition, rich-text OCR, and native RGBA support.
 - `bytedance/seedance-2.0-mini`, `bytedance/seedance-2.5`, `bytedance/seedance-2.5-flash` — Seedance 2.x series with reference-to-video, video editing, video extension, and up to 4K/30s output.
 
 **Google (3 new)**
+
 - `google/nano-banana-2.1`, `google/nano-banana-2-lite` — Nano Banana 2.x series with 4K output, search grounding, thinking modes, and up to 14 reference images.
 - `google/omni-flash` — Gemini Omni 1.2 Flash for video generation (replacing Veo 3.1 preview).
 
 **OpenAI (8 new)**
+
 - `gpt/image-1-mini`, `gpt/image-1.5` — GPT Image 1 variants with complexity, GIF output (frame_count/frame_duration_ms), input_fidelity, and markup overlay support.
 - `gpt/image-2-2026-04-21` — Dated snapshot of GPT Image 2.
 - `gpt/image-2.5-sunburst`, `gpt/image-2.5-sunburst-2026-09-08`, `gpt/image-2.5-flare`, `gpt/image-2.5-flare-2026-09-08` — GPT Image 2.5 family with `xhigh`/`max` quality tiers.
 - `gpt/image-2.6-sunburst`, `gpt/image-2.6-flare`, `gpt/chatgpt-image-latest` — Latest GPT Image models.
 
 **Runway (no new models)**
+
 - Existing models updated with new fields (see Changed).
 
 ### Changed — Schema Updates
 
 **Alibaba Cloud**
+
 - HappyHorse 1.0 (t2v, i2v, r2v): added `480P` to `generation_resolution` enum.
 - HappyHorse 1.1 R2V: accepts only `reference_image` media type (1.0 also accepted `reference_video`).
 
 **Black Forest Labs**
+
 - FLUX 3 Image: added `generation_resolution` (`768sq`–`4k` + `match_input`) and `generation_search_grounding` (boolean, default `true`).
 - FLUX 3 Image Klein: added `generation_resolution` (`768sq`–`4k`), updated `generation_width`/`generation_height` minimum from 64 to 256, removed `generation_seed`, `generation_steps`, and `generation_output_format`.
 
 **OpenAI (all 11 models)**
+
 - Added `generation_complexity`, `generation_frame_count`, `generation_frame_duration_ms`, `generation_input_fidelity`, and `generation_markup` fields across the GPT Image model family.
 
 **Runway**
+
 - gen4.5 and aleph2: added `generation_output_format` with HDR options (`hdr10`, `hlg`, `sdr_rec709_10bit`, `hdr_pq_12bit_master`, `hdr_prores`, `hdr_png_sequence`, `hdr_exr_sequence`, `hdr_exr_acescg_sequence_1_3`, `hdr_exr_acescg_sequence_2_0`) and `generation_prores_profile` (`422`, `4444`, `422 Proxy`, `422 LT`, `422 HQ`, `4444 XQ`).
 
 **Semantic field mappings**
+
 - Added 15+ new generation-prefix mappings: `complexity`, `frame_count`, `frame_duration_ms`, `input_fidelity`, `markup`, `mode`, `grounding`, `layer_decomposition`, `layer_decomposition_options.*`, `outputFormat`, `proresProfile`, `parameters.audio`, `disable_pup`, `enable_thinking`, `negative_prompt`.
 - Added field descriptions for all new semantic fields.
 

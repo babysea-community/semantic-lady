@@ -1,0 +1,23 @@
+# This CITATION.cff file was generated with cffinit.
+# Visit https://bit.ly/cffinit to generate yours today!
+
+cff-version: 1.2.0
+title: Semantic Lady
+message: >-
+  If you use this software, please cite it using the metadata from this file.
+type: software
+authors:
+  - name: Randy Aries Saputra
+    email: devsecops@babysea.ai
+    company: BabySea, Inc.
+    website: https://babysea.ai
+identifiers:
+  - type: url
+    value: 'https://github.com/babysea-community/semantic-lady'
+    description: Repository
+  - type: url
+    value: 'https://semantic-lady.babysea.live'
+    description: Website
+abstract: >-
+  Schema unification SDK for generative media model APIs across inference providers.
+license: Apache-2.0
